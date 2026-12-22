@@ -1,0 +1,70 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Energy Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>⚡ Smart Home Energy Monitoring</h1>
+        <p class="subtitle">ESP32 Live Energy Monitoring Dashboard</p>
+      </div>
+      <div id="status" class="status">● Connecting to MQTT...</div>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🔌</div>
+        <h3>Voltage</h3>
+        <span class="value" id="voltage">--</span>
+        <span class="unit">V</span>
+      </div>
+      <div class="card">
+        <div class="icon">🔋</div>
+        <h3>Current</h3>
+        <span class="value" id="current">--</span>
+        <span class="unit">A</span>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Power</h3>
+        <span class="value" id="power">--</span>
+        <span class="unit">W</span>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Energy</h3>
+        <span class="value" id="energy">--</span>
+        <span class="unit">Wh</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Live Power Monitoring</h2>
+      <canvas id="powerChart" width="1000" height="220"></canvas>
+    </div>
+
+    <div class="section">
+      <h2>Device Information</h2>
+      <p id="message">
+        <strong>Node:</strong> node01<br>
+        <strong>Broker:</strong> broker.emqx.io<br>
+        <strong>Topic:</strong> college-demo/smart-home-energy/node01<br>
+        Waiting for ESP32 data...
+      </p>
+    </div>
+
+    <footer>
+      Smart Home Energy Monitoring System | ESP32 + MQTT
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
